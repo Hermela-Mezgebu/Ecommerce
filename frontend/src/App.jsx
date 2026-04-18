@@ -2,7 +2,7 @@ import { Routes, Route } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import Navigation from "./components/Navigation";
-import Hero from "./components/Hero";
+import Home from "./pages/Home";
 import ProductList from "./components/ProductList";
 import CartPage from "./pages/CartPage";
 import Login from "./pages/Login";
@@ -67,7 +67,7 @@ export default function App() {
       <Navigation cart={cart} user={user} />
 
       <Routes>
-        <Route path="/" element={<Hero />} />
+        <Route path="/" element={<Home />} />
 
         <Route
           path="/products"

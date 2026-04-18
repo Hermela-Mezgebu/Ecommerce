@@ -11,6 +11,20 @@ export default function CheckoutPage({ cart }) {
     );
   }
 
+  const placeOrder = async () => {
+  try {
+    const { data } = await axios.post("http://localhost:5000/api/orders", {
+      user: "Hermela",
+      orderItems: cartItems,
+      totalPrice: cartItems.reduce((a, c) => a + c.price * c.qty, 0),
+    });
+
+    alert("Order placed!");
+  } catch (err) {
+    console.log(err);
+  }
+};
+
   const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
 
   const payments = [

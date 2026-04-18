@@ -1,12 +1,12 @@
-const path = require('path');
-const dotenv = require('dotenv');
+const multer = require("multer");
+const path = require("path");
+const dotenv = require("dotenv");
+const express = require("express");
+const mongoose = require("mongoose");
+const cors = require("cors");
 
-// Load environment variables from root .env file (one level above backend folder)
-require('dotenv').config({ path: path.resolve(__dirname, '.env') });
-
-const express = require('express');
-const mongoose = require('mongoose');
-const cors = require('cors');
+// Load environment variables
+dotenv.config({ path: path.resolve(__dirname, ".env") });
 
 const app = express();
 
@@ -14,26 +14,41 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Routes
-const productRoutes = require('./routes/productRoutes');
-app.use('/api/products', productRoutes);
+// ================= FILE UPLOAD SETUP =================
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, "uploads/");
+  },
+  filename: (req, file, cb) => {
+    cb(null, Date.now() + "-" + file.originalname);
+  },
+});
 
-const orderRoutes = require('./routes/orderRoutes');
-app.use('/api/orders', orderRoutes);
+const upload = multer({ storage });
+
+// Serve uploaded images
+// app.use("/uploads", express.static("uploads"));
+
+// ================= ROUTES =================
+const productRoutes = require("./routes/productRoutes");
+app.use("/api/products", productRoutes);
+
+const orderRoutes = require("./routes/orderRoutes");
+app.use("/api/orders", orderRoutes);
 
 const authRoutes = require("./routes/authRoutes");
 app.use("/api/auth", authRoutes);
 
 // Test route
-app.get('/', (req, res) => {
-  res.send('API is running...');
+app.get("/", (req, res) => {
+  res.send("API is running...");
 });
 
-// Connect to MongoDB, then start server
+// ================= DATABASE =================
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
-    console.log('MongoDB connected');
+    console.log("MongoDB connected");
 
     const PORT = process.env.PORT || 5000;
     app.listen(PORT, () => {
@@ -41,8 +56,10 @@ mongoose
     });
   })
   .catch((error) => {
-    console.error('MongoDB connection failed:', error.message);
+    console.error("MongoDB connection failed:", error.message);
   });
-console.log('Cloudinary API Key:', process.env.CLOUDINARY_API_KEY);
-console.log('Cloudinary Cloud Name:', process.env.CLOUDINARY_CLOUD_NAME);
-console.log('Cloudinary API Secret:', process.env.CLOUDINARY_API_SECRET);
+
+// ================= DEBUG =================
+console.log("Cloudinary API Key:", process.env.CLOUDINARY_API_KEY);
+console.log("Cloudinary Cloud Name:", process.env.CLOUDINARY_CLOUD_NAME);
+console.log("Cloudinary API Secret:", process.env.CLOUDINARY_API_SECRET);

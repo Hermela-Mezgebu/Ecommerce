@@ -1,14 +1,13 @@
 const mongoose = require("mongoose");
 
-const productSchema = new mongoose.Schema(
-  {
-    name: { type: String, required: true },
-    price: { type: Number, required: true },
-    description: { type: String },
-    image: { type: String }, // Cloudinary URL
-    category: { type: String },
-  },
-  { timestamps: true }
-);
+const productSchema = mongoose.Schema({
+  name: { type: String, required: true },
+  description: String,
+  category: String,
+  brand: String,
+  price: { type: Number, required: true },
+  countInStock: { type: Number, required: true },
+  image: String,
+}, { timestamps: true });
 
 module.exports = mongoose.model("Product", productSchema);

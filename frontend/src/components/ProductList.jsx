@@ -4,8 +4,9 @@ import { deleteProduct } from "../api/product";
 
 import { PlusIcon, MinusIcon } from "@heroicons/react/24/solid";
 import { Link } from "react-router-dom";
+import noImage from "../assets/no-image.png";
+import Footer from "./Footer";
 
-// ✅ converts normal text to fancy script like “𝓼𝓽𝓪𝓻𝓽”
 const toFancyText = (text) => {
   const map = {
     a: "𝓪", b: "𝓫", c: "𝓬", d: "𝓭", e: "𝓮", f: "𝓯",
@@ -71,15 +72,18 @@ export default function ProductList({
                 className="bg-white rounded-2xl shadow hover:shadow-xl transition overflow-hidden"
               >
                 <Link to={`/product/${product._id}`}>
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="h-60 w-full object-cover hover:scale-105 transition"
-                  />
+                  {/* ✅ FIXED IMAGE */}
+           <img
+  src={product.image || noImage}
+  alt={product.name}
+  className="h-60 w-full object-cover"
+  onError={(e) => {
+    e.target.src = noImage;
+  }}
+/>
                 </Link>
 
                 <div className="p-4 space-y-2">
-                  {/* ✅ ONLY product name, fancy style */}
                   <h3 className="text-2xl font-extrabold text-gray-900">
                     {toFancyText(product.name)}
                   </h3>
@@ -124,6 +128,7 @@ export default function ProductList({
           })}
         </div>
       </div>
+      <Footer />
     </div>
   );
 }
