@@ -4,10 +4,11 @@ import axios from "axios";
 import { Plus, ChevronDown, Minus } from "lucide-react";
 import { motion } from "framer-motion";
 import Footer from "../components/Footer";
-
+import { useCart } from "../context/CartContext";
 export default function Home() {
   const [products, setProducts] = useState([]);
   const [cart, setCart] = useState([]);
+  
 
   const categories = [
     { label: "All Categories", active: true },
